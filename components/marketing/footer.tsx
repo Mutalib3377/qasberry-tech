@@ -1,10 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/shared/Button'
+import { BrandLogo } from './brand-logo'
 import { LinkedInIcon, XIcon } from '@/components/shared/brand-icons'
 import { SOCIAL_PROFILES } from '@/lib/site'
 import { VISIBLE_AUDIENCES } from './audiences'
@@ -50,7 +50,6 @@ const THEME = {
   light: {
     footer: 'border-t border-slate-200 bg-white',
     panel: 'rounded-[32px] border border-slate-200 bg-[#fafafc]',
-    logo: '',
     tagline: 'text-slate-600',
     social: 'border-slate-200 bg-white hover:border-slate-300 hover:text-slate-900 text-slate-500',
     newsletterCard: 'rounded-2xl border border-slate-200 bg-white',
@@ -70,7 +69,6 @@ const THEME = {
   robotics: {
     footer: 'border-t border-rx-line rx-bg',
     panel: 'rounded-[32px] rx-panel',
-    logo: 'rx-logo',
     tagline: 'text-rx-muted',
     social: 'border-rx-line-strong bg-rx-chip hover:border-rx-line-hover hover:text-rx-cyan-ink text-rx-muted',
     newsletterCard: 'rounded-2xl border border-rx-line bg-rx-chip',
@@ -111,13 +109,7 @@ export function Footer({ theme = 'light' }: { theme?: FooterTheme }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
             <div className="space-y-5 lg:col-span-2">
               <Link href="/" className="flex items-center w-fit">
-                <Image
-                  src="/logo.png"
-                  alt="Qasberrytech logo"
-                  width={170}
-                  height={42}
-                  className={`h-9 w-auto ${t.logo}`}
-                />
+                <BrandLogo themed={theme === 'robotics'} width={170} height={42} className="h-9 w-auto" />
               </Link>
 
               <p className={`text-sm leading-relaxed max-w-sm ${t.tagline}`}>

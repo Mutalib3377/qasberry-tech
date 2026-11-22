@@ -155,7 +155,6 @@
   --rx-nav-shadow:      0 18px 50px -24px rgba(0, 0, 0, 0.7);
   --rx-overlay:         rgba(5, 6, 13, 0.55);
   --rx-noise:           0.035;
-  --rx-logo-filter:     brightness(0) invert(1);
 
   --ease-out-strong:    cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
@@ -208,7 +207,6 @@
   --rx-nav-shadow:      0 14px 40px -24px rgba(16, 24, 64, 0.3);
   --rx-overlay:         rgba(244, 246, 252, 0.6);
   --rx-noise:           0.02;
-  --rx-logo-filter:     none;
 }
 
 @layer utilities {
@@ -263,7 +261,6 @@
     -webkit-backdrop-filter: blur(24px);
   }
 
-  .rx-logo { filter: var(--rx-logo-filter); }
 
   /* Text treatments */
   .rx-gradient-text {

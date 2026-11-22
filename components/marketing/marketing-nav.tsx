@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -11,6 +10,7 @@ import { AUDIENCES } from './audiences'
 import { ENABLED_TRACKS, SHOW_COMMUNITY } from '@/lib/features'
 import { UserMenu } from '@/components/shared/user-menu'
 import { ThemeToggle } from './robotics/theme-toggle'
+import { BrandLogo } from './brand-logo'
 import { useActiveSection } from './robotics/use-active-section'
 
 const NAV_LINKS = [
@@ -58,7 +58,6 @@ const THEME = {
 		linkActive: 'text-slate-950',
 		activePill: 'bg-slate-100 border border-slate-200',
 		trackActive: 'ring-1 ring-inset ring-violet-300',
-		logo: '',
 		signIn: 'text-slate-700 hover:text-slate-950',
 		dashboard: 'border-slate-200 text-slate-700 hover:text-slate-950 hover:border-slate-300',
 		burger: 'border-slate-200 text-slate-700 hover:text-slate-950 hover:border-slate-300',
@@ -76,7 +75,6 @@ const THEME = {
 		linkActive: 'text-rx-text',
 		activePill: 'bg-rx-chip border border-rx-line-strong',
 		trackActive: 'ring-1 ring-inset ring-rx-violet-line',
-		logo: 'rx-logo',
 		signIn: 'text-rx-text-2 hover:text-rx-text',
 		dashboard: 'border-rx-line-strong text-rx-text-2 hover:text-rx-text hover:border-rx-line-hover',
 		burger: 'border-rx-line-strong text-rx-text-2 hover:text-rx-text hover:border-rx-line-hover',
@@ -127,14 +125,7 @@ export function MarketingNav({ theme = 'light' }: { theme?: NavTheme }) {
 			>
 				<div className="h-full px-4 sm:px-5 flex items-center justify-between gap-5">
 					<Link href="/" className="flex items-center" aria-label="Qasberry home">
-						<Image
-							src="/logo.png"
-							alt="Qasberrytech logo"
-							width={176}
-							height={44}
-							className={`h-8 w-auto ${t.logo}`}
-							priority
-						/>
+						<BrandLogo themed={robotics} width={176} height={44} className="h-8 w-auto" priority />
 					</Link>
 
 					<nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
@@ -235,13 +226,7 @@ export function MarketingNav({ theme = 'light' }: { theme?: NavTheme }) {
 							className={`fixed top-4 inset-x-4 rounded-2xl border shadow-xl p-4 ${t.sheet}`}
 						>
 							<div className="flex items-center justify-between mb-4">
-								<Image
-									src="/logo.png"
-									alt="Qasberrytech logo"
-									width={160}
-									height={40}
-									className={`h-7 w-auto ${t.logo}`}
-								/>
+								<BrandLogo themed={robotics} width={160} height={40} className="h-7 w-auto" />
 								<button
 									type="button"
 									onClick={() => setOpen(false)}
